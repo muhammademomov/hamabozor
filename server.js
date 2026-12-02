@@ -3745,9 +3745,13 @@ app.get('/product/*', (req, res) => {
 });
 
 // ----------------------------------------------------------------------------
-// раздаём статические файлы сайта (index.html, admin.html) с того же сервера
+// раздаём только страницы сайта (index.html, admin.html) и папку assets/.
+// Раньше раздавалась вся папка проекта — любой мог открыть /server.js, /cargo.js,
+// /package.json, схемы базы и т.п. Теперь всё, что не в этом списке, — 404.
 // ----------------------------------------------------------------------------
-app.use(express.static(path.join(__dirname)));
+app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/admin.html', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { dotfiles: 'deny', index: false }));
 
 async function startDatabase() {
   await ensureSchema();

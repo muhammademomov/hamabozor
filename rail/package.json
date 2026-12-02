@@ -1,0 +1,23 @@
+{
+  "name": "hamabozor-rail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Рейл одежды (React + TypeScript + Tailwind, структура shadcn). Собирается в ../assets/rail.js и ../assets/rail.css, которые подключает index.html.",
+  "scripts": {
+    "build:js": "esbuild src/mount.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../assets/rail.js",
+    "build:css": "tailwindcss -i styles/globals.css -o ../assets/rail.css --minify",
+    "build": "npm run build:js && npm run build:css",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.11",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.25.8",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "4.1.11",
+    "tw-animate-css": "1.3.6",
+    "typescript": "5.8.3"
+  }
+}
